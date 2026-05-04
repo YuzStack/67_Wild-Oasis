@@ -1,0 +1,30 @@
+import { Navigate } from 'react-router';
+import AppLayout from './AppLayout';
+import Account from './pages/Account';
+import Bookings from './pages/Bookings';
+import Cabins from './pages/Cabins';
+import Dashboard from './pages/Dashboard';
+import Login from './pages/Login';
+import PageNotFound from './pages/PageNotFound';
+import Settings from './pages/Settings';
+import NewUsers from './pages/Users';
+
+const routes = [
+  {
+    path: '/',
+    element: <AppLayout />,
+    errorElement: <PageNotFound />,
+    children: [
+      { index: true, element: <Navigate to='/dashboard' replace /> },
+      { path: '/dashboard', element: <Dashboard /> },
+      { path: '/bookings', element: <Bookings /> },
+      { path: '/cabins', element: <Cabins /> },
+      { path: '/users', element: <NewUsers /> },
+      { path: '/settings', element: <Settings /> },
+      { path: '/account', element: <Account /> },
+      { path: '/login', element: <Login /> },
+    ],
+  },
+];
+
+export default routes;
