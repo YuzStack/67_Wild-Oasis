@@ -10,10 +10,15 @@ import Settings from './pages/Settings';
 import NewUsers from './pages/Users';
 
 const routes = [
+  // Public Route
   {
-    path: '/',
+    path: '/login',
+    element: <Login />,
+  },
+
+  // Protected Routes
+  {
     element: <AppLayout />,
-    errorElement: <PageNotFound />,
     children: [
       { index: true, element: <Navigate to='/dashboard' replace /> },
       { path: '/dashboard', element: <Dashboard /> },
@@ -22,9 +27,11 @@ const routes = [
       { path: '/users', element: <NewUsers /> },
       { path: '/settings', element: <Settings /> },
       { path: '/account', element: <Account /> },
-      { path: '/login', element: <Login /> },
     ],
   },
+
+  // Error Page
+  { path: '*', element: <PageNotFound /> },
 ];
 
 export default routes;
