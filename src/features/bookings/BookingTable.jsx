@@ -4,6 +4,7 @@ import Menus from '../../ui/Menus';
 import Empty from '../../ui/Empty';
 import { useBookings } from './useBookings';
 import Spinner from '../../ui/Spinner';
+import Pagination from '../../ui/Pagination';
 
 function BookingTable() {
   const { isLoading, bookings } = useBookings();
@@ -27,6 +28,10 @@ function BookingTable() {
           data={bookings}
           render={booking => <BookingRow booking={booking} key={booking.id} />}
         />
+
+        <Table.Footer>
+          <Pagination numResults={5} />
+        </Table.Footer>
       </Table>
     </Menus>
   );

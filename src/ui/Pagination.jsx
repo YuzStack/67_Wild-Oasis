@@ -1,4 +1,6 @@
-import styled from "styled-components";
+import { HiChevronLeft, HiChevronRight } from 'react-icons/hi2';
+import { useSearchParams } from 'react-router';
+import styled from 'styled-components';
 
 const StyledPagination = styled.div`
   width: 100%;
@@ -22,9 +24,9 @@ const Buttons = styled.div`
 `;
 
 const PaginationButton = styled.button`
-  background-color: ${(props) =>
-    props.active ? " var(--color-brand-600)" : "var(--color-grey-50)"};
-  color: ${(props) => (props.active ? " var(--color-brand-50)" : "inherit")};
+  background-color: ${props =>
+    props.active ? ' var(--color-brand-600)' : 'var(--color-grey-50)'};
+  color: ${props => (props.active ? ' var(--color-brand-50)' : 'inherit')};
   border: none;
   border-radius: var(--border-radius-sm);
   font-weight: 500;
@@ -55,3 +57,50 @@ const PaginationButton = styled.button`
     color: var(--color-brand-50);
   }
 `;
+
+const PAGE_SIZE = 10;
+
+export default function Pagination({ numResults }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const curPage = Number(searchParams.get('page')) || 1;
+
+  const numPages = Math.ceil(numResults / PAGE_SIZE);
+
+  function nextPage() {
+    const next = curPage === numPages ? curPage : curPage + 1;
+
+    searchParams.set('page', next);
+    setSearchParams(searchParams);
+  }
+
+  function prevPage() {
+    const prev = curPage === 1 ? curPage : curPage - 1;
+
+    searchParams.set('page', prev);
+    setSearchParams(searchParams);
+  }
+
+  if (numPages <= 1) return null;
+
+  return (
+    <StyledPagination>
+      <P>
+        Showing <span>{(curPage - 1) * PAGE_SIZE + 1}</span> to{' '}
+        <span>{curPage === numPages ? numResults : curPage * PAGE_SIZE}</span>{' '}
+        of <span>{numResults}</span> results
+      </P>
+
+      <Buttons>
+        <PaginationButton onClick={prevPage} disabled={curPage === 1}>
+          <HiChevronLeft />
+          <span>Previous</span>
+        </PaginationButton>
+
+        <PaginationButton onClick={nextPage} disabled={curPage === numPages}>
+          <span>Next</span>
+          <HiChevronRight />
+        </PaginationButton>
+      </Buttons>
+    </StyledPagination>
+  );
+}
