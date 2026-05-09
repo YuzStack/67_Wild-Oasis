@@ -1,4 +1,6 @@
 import styled from 'styled-components';
+import { HiArrowUpOnSquare } from 'react-icons/hi2';
+import { useNavigate } from 'react-router';
 
 import BookingDataBox from './BookingDataBox';
 import Row from '../../ui/Row';
@@ -11,9 +13,10 @@ import ButtonText from '../../ui/ButtonText';
 import { useMoveBack } from '../../hooks/useMoveBack';
 import { useBooking } from './useBooking';
 import Spinner from '../../ui/Spinner';
-import { useNavigate } from 'react-router';
 import { useCheckout } from '../check-in-out/useCheckout';
-import { HiArrowUpOnSquare } from 'react-icons/hi2';
+import Modal from '../../ui/Modal';
+import ConfirmDelete from '../../ui/ConfirmDelete';
+import { useDeleteBooking } from './useDeleteBooking';
 
 const HeadingGroup = styled.div`
   display: flex;
@@ -25,6 +28,7 @@ function BookingDetail() {
   const { isLoading, booking } = useBooking();
   const navigate = useNavigate();
   const { checkout, isCheckingOut } = useCheckout();
+  const { deleteBooking, isDeleting } = useDeleteBooking();
 
   const moveBack = useMoveBack();
 
@@ -72,6 +76,23 @@ function BookingDetail() {
             Check out
           </Button>
         )}
+
+        <Modal>
+          <Modal.Open opens='delete'>
+            <Button variation='danger' size='medium'>
+              Delete booking
+            </Button>
+          </Modal.Open>
+          <Modal.Window name='delete'>
+            <ConfirmDelete
+              resourceName='booking'
+              onConfirm={() =>
+                deleteBooking(bookingId, { onSettled: () => navigate(-1) })
+              }
+              disabled={isDeleting}
+            />
+          </Modal.Window>
+        </Modal>
 
         <Button variation='secondary' size='medium' onClick={moveBack}>
           Back
