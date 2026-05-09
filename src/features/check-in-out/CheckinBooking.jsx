@@ -115,12 +115,7 @@ function CheckinBooking() {
           Check in booking #{bookingId}
         </Button>
 
-        <Button
-          variation='secondary'
-          size='medium'
-          onClick={moveBack}
-          disabled={isCheckingIn}
-        >
+        <Button variation='secondary' size='medium' onClick={moveBack}>
           Back
         </Button>
       </ButtonGroup>
