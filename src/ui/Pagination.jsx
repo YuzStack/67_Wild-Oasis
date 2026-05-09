@@ -1,6 +1,7 @@
 import { HiChevronLeft, HiChevronRight } from 'react-icons/hi2';
 import { useSearchParams } from 'react-router';
 import styled from 'styled-components';
+import { PAGE_SIZE } from '../utils/configs';
 
 const StyledPagination = styled.div`
   width: 100%;
@@ -57,8 +58,6 @@ const PaginationButton = styled.button`
     color: var(--color-brand-50);
   }
 `;
-
-const PAGE_SIZE = 10;
 
 export default function Pagination({ numResults }) {
   const [searchParams, setSearchParams] = useSearchParams();
