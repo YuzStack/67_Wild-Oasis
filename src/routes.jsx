@@ -9,6 +9,7 @@ import PageNotFound from './pages/PageNotFound';
 import Settings from './pages/Settings';
 import NewUsers from './pages/Users';
 import Booking from './pages/Booking';
+import Checkin from './pages/Checkin';
 
 const routes = [
   // Public Route
@@ -24,11 +25,12 @@ const routes = [
       { index: true, element: <Navigate to='/dashboard' replace /> },
       { path: '/dashboard', element: <Dashboard /> },
       { path: '/bookings', element: <Bookings /> },
+      { path: '/booking/:bookingId', element: <Booking /> },
+      { path: '/checkin/:bookingId', element: <Checkin /> },
       { path: '/cabins', element: <Cabins /> },
       { path: '/users', element: <NewUsers /> },
       { path: '/settings', element: <Settings /> },
       { path: '/account', element: <Account /> },
-      { path: '/booking/:bookingId', element: <Booking /> },
     ],
   },
 
