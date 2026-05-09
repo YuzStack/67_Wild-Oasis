@@ -19,8 +19,7 @@ export default function Sidebar() {
     <StyledSidebar>
       <Logo />
       <MainNav />
-
-      <Uploader />
+      <Uploader /> {/* For Dev Purpose */}
     </StyledSidebar>
   );
 }

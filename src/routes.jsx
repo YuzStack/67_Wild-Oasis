@@ -8,6 +8,7 @@ import Login from './pages/Login';
 import PageNotFound from './pages/PageNotFound';
 import Settings from './pages/Settings';
 import NewUsers from './pages/Users';
+import Booking from './pages/Booking';
 
 const routes = [
   // Public Route
@@ -27,6 +28,7 @@ const routes = [
       { path: '/users', element: <NewUsers /> },
       { path: '/settings', element: <Settings /> },
       { path: '/account', element: <Account /> },
+      { path: '/booking/:bookingId', element: <Booking /> },
     ],
   },
 
