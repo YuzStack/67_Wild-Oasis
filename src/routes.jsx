@@ -10,6 +10,7 @@ import Settings from './pages/Settings';
 import NewUsers from './pages/Users';
 import Booking from './pages/Booking';
 import Checkin from './pages/Checkin';
+import ProtectedRoute from './ui/ProtectedRoute';
 
 const routes = [
   // Public Route
@@ -20,7 +21,11 @@ const routes = [
 
   // Protected Routes
   {
-    element: <AppLayout />,
+    element: (
+      <ProtectedRoute>
+        <AppLayout />
+      </ProtectedRoute>
+    ),
     children: [
       { index: true, element: <Navigate to='/dashboard' replace /> },
       { path: '/dashboard', element: <Dashboard /> },
