@@ -7,5 +7,5 @@ export function useUser() {
     queryKey: ['user'],
   });
 
-  return { isLoading, isAuthenticated: user?.role === 'authenticated' };
+  return { isLoading, user, isAuthenticated: user?.role === 'authenticated' };
 }
