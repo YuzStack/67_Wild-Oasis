@@ -11,7 +11,7 @@ export function useLogin() {
     mutationFn: loginApi,
     onSuccess: user => {
       queryClient.setQueryData(['user'], user);
-      navigate('/dashboard');
+      navigate('/dashboard', { replace: true });
     },
     onError: () => {
       toast.error('Privided email or password are incorrect');

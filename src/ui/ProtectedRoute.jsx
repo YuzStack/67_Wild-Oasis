@@ -28,6 +28,6 @@ export default function ProtectedRoute({ children }) {
   // 3. If there is NO authenticated user, redirect to /login
   if (!isAuthenticated) navigate('/login');
 
-  // 4. If there IS a user, render the app
-  return children;
+  // 4. If there IS an authenticated user, render the app
+  if (isAuthenticated) return children;
 }
