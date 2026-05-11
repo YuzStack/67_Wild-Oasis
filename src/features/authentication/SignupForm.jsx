@@ -77,6 +77,7 @@ function SignupForm() {
           variation='secondary'
           size='medium'
           type='reset'
+          onClick={reset}
           disabled={isSigningUp}
         >
           Cancel

@@ -1,16 +1,18 @@
-import { useForm } from "react-hook-form";
-import Button from "../../ui/Button";
-import Form from "../../ui/Form";
-import FormRow from "../../ui/FormRow";
-import Input from "../../ui/Input";
+import { useForm } from 'react-hook-form';
 
-import { useUpdateUser } from "./useUpdateUser";
+import Button from '../../ui/Button';
+import Form from '../../ui/Form';
+import FormRow from '../../ui/FormRow';
+import Input from '../../ui/Input';
+
+import { useUpdateUser } from './useUpdateUser';
+import SpinnerMini from '../../ui/SpinnerMini';
 
 function UpdatePasswordForm() {
   const { register, handleSubmit, formState, getValues, reset } = useForm();
   const { errors } = formState;
 
-  const { updateUser, isUpdating } = useUpdateUser();
+  const { updateUser, isUpdatingUser } = useUpdateUser();
 
   function onSubmit({ password }) {
     updateUser({ password }, { onSuccess: reset });
@@ -18,46 +20,47 @@ function UpdatePasswordForm() {
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
-      <FormRow
-        label="Password (min 8 characters)"
-        error={errors?.password?.message}
-      >
+      <FormRow label='Password (min 8 characters)' error={errors.password}>
         <Input
-          type="password"
-          id="password"
-          autoComplete="current-password"
-          disabled={isUpdating}
-          {...register("password", {
-            required: "This field is required",
+          type='password'
+          id='password'
+          autoComplete='current-password'
+          disabled={isUpdatingUser}
+          {...register('password', {
+            required: 'This field is required',
             minLength: {
               value: 8,
-              message: "Password needs a minimum of 8 characters",
+              message: 'Password needs a minimum of 8 characters',
             },
           })}
         />
       </FormRow>
 
-      <FormRow
-        label="Confirm password"
-        error={errors?.passwordConfirm?.message}
-      >
+      <FormRow label='Confirm password' error={errors.passwordConfirm}>
         <Input
-          type="password"
-          autoComplete="new-password"
-          id="passwordConfirm"
-          disabled={isUpdating}
-          {...register("passwordConfirm", {
-            required: "This field is required",
-            validate: (value) =>
-              getValues().password === value || "Passwords need to match",
+          type='password'
+          autoComplete='new-password'
+          id='passwordConfirm'
+          disabled={isUpdatingUser}
+          {...register('passwordConfirm', {
+            required: 'This field is required',
+            validate: value =>
+              getValues().password === value || 'Passwords need to match',
           })}
         />
       </FormRow>
       <FormRow>
-        <Button onClick={reset} type="reset" variation="secondary">
+        <Button
+          onClick={reset}
+          type='reset'
+          variation='secondary'
+          size='medium'
+        >
           Cancel
         </Button>
-        <Button disabled={isUpdating}>Update password</Button>
+        <Button disabled={isUpdatingUser} variation='primary' size='medium'>
+          {isUpdatingUser ? <SpinnerMini /> : 'Update password'}
+        </Button>
       </FormRow>
     </Form>
   );

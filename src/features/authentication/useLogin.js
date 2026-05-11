@@ -14,7 +14,7 @@ export function useLogin() {
       navigate('/dashboard', { replace: true });
     },
     onError: () => {
-      toast.error('Privided email or password are incorrect');
+      toast.error('The privided email or password is incorrect');
     },
   });
 
