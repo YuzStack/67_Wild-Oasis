@@ -2,6 +2,8 @@ import styled from 'styled-components';
 import { useRecentBookings } from './useRecentBookings';
 import Spinner from '../../ui/Spinner';
 import { useRecentStays } from './useRecentStays';
+import Stats from './Stats';
+import { useCabins } from '../cabins/useCabins';
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -12,14 +14,21 @@ const StyledDashboardLayout = styled.div`
 
 export default function DashboardLayout() {
   const { isFetchingRecentBookings, recentBookings } = useRecentBookings();
-  const { isFetchingRecentStays, recentStays, confirmedRecentStays } =
+  const { isFetchingRecentStays, confirmedRecentStays, numDays } =
     useRecentStays();
+  const { cabins, isLoading: isFetchingCabins } = useCabins();
 
-  if (isFetchingRecentBookings || isFetchingRecentStays) return <Spinner />;
+  if (isFetchingRecentBookings || isFetchingRecentStays || isFetchingCabins)
+    return <Spinner />;
 
   return (
     <StyledDashboardLayout>
-      <div>Stats</div>
+      <Stats
+        bookings={recentBookings}
+        confirmedStays={confirmedRecentStays}
+        numDays={numDays}
+        numCabins={cabins.length}
+      />
       <div>Today's activity</div>
       <div>Chart stay durations</div>
       <div>Chart sales</div>

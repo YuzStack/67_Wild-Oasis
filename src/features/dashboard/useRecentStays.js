@@ -18,5 +18,5 @@ export function useRecentStays() {
     stay => stay.status === 'checked-in' || stay.status === 'checked-out',
   );
 
-  return { isFetchingRecentStays, recentStays, confirmedRecentStays };
+  return { isFetchingRecentStays, recentStays, confirmedRecentStays, numDays };
 }
