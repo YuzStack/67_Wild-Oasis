@@ -7,8 +7,11 @@ import { useLogin } from './useLogin';
 import SpinnerMini from '../../ui/SpinnerMini';
 
 function LoginForm() {
-  const [email, setEmail] = useState('test@test.com'); // For Dev Purpose
-  const [password, setPassword] = useState('@Yuzlov3'); // For Dev Purpose
+  // const [email, setEmail] = useState('test@test.com'); // For Dev Purpose
+  // const [password, setPassword] = useState('test1234'); // For Dev Purpose
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const { login, isLoggingIn } = useLogin();
 
   function handleSubmit(e) {

@@ -9,7 +9,7 @@ export function useLogin() {
 
   const { mutate: login, isLoading: isLoggingIn } = useMutation({
     mutationFn: loginApi,
-    onSuccess: user => {
+    onSuccess: ({ user }) => {
       queryClient.setQueryData(['user'], user);
       navigate('/dashboard', { replace: true });
     },
