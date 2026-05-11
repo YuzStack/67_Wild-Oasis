@@ -85,8 +85,8 @@ export async function getStaysAfterDate(date) {
   return data;
 }
 
-// Activity means that there is a check in or a check out today
-export async function getStaysTodayActivity() {
+// An activity means that there is a check in or a check out today
+export async function getStaysTodayActivities() {
   const { data, error } = await supabase
     .from('bookings')
     .select('*, guests(fullName, nationality, countryFlag)')
