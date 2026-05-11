@@ -11,12 +11,14 @@ import NewUsers from './pages/Users';
 import Booking from './pages/Booking';
 import Checkin from './pages/Checkin';
 import ProtectedRoute from './ui/ProtectedRoute';
+import ErrorFallback from './ui/ErrorFallback';
 
 const routes = [
   // Public Route
   {
     path: '/login',
     element: <Login />,
+    errorElement: <ErrorFallback />,
   },
 
   // Protected Routes
@@ -26,6 +28,7 @@ const routes = [
         <AppLayout />
       </ProtectedRoute>
     ),
+    errorElement: <ErrorFallback />,
     children: [
       { index: true, element: <Navigate to='/dashboard' replace /> },
       { path: '/dashboard', element: <Dashboard /> },

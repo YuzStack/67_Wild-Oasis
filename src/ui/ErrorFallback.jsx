@@ -1,4 +1,7 @@
-import styled from "styled-components";
+import styled from 'styled-components';
+import Heading from './Heading';
+import { useNavigate, useRouteError } from 'react-router';
+import Button from './Button';
 
 const StyledErrorFallback = styled.main`
   height: 100vh;
@@ -24,8 +27,29 @@ const Box = styled.div`
   }
 
   & p {
-    font-family: "Sono";
+    font-family: 'Sono';
     margin-bottom: 3.2rem;
     color: var(--color-grey-500);
   }
 `;
+
+export default function ErrorFallback() {
+  const error = useRouteError();
+  const navigate = useNavigate();
+
+  return (
+    <StyledErrorFallback>
+      <Box>
+        <Heading as='h1'>Something went wrong 🧐</Heading>
+        <p>{error?.message || 'Unkown error'}</p>
+        <Button
+          variation='primary'
+          size='large'
+          onClick={() => navigate('/', { replace: true })}
+        >
+          Try again
+        </Button>
+      </Box>
+    </StyledErrorFallback>
+  );
+}
